@@ -1,3 +1,4 @@
+import { DrizzleError } from 'drizzle-orm'
 import type { ErrorRequestHandler } from 'express'
 
 export const errorsMiddleware: ErrorRequestHandler = (
@@ -6,7 +7,7 @@ export const errorsMiddleware: ErrorRequestHandler = (
   res,
   next
 ) => {
-  if (error instanceof Error)
+  if (error instanceof DrizzleError || error instanceof Error)
     res.status(500).json({ message: error.message, status: false })
 
   res.status(500).json({ message: 'Something went wrong!', state: false })
