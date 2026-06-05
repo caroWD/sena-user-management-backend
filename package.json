@@ -6,7 +6,8 @@
   "private": true,
   "scripts": {
     "commit": "git-cz",
-    "dev": "bun --watch index.ts",
+    "dev": "bun --watch ./index.ts",
+    "drizzle": "bun drizzle-kit push && bun src/db/config/index.ts",
     "drizzle:push": "bun drizzle-kit push",
     "drizzle:init": "bun src/db/config/index.ts"
   },
@@ -25,6 +26,7 @@
     "@types/cookie-parser": "^1.4.10",
     "@types/cors": "^2.8.19",
     "@types/express": "^5.0.6",
+    "@types/express-session": "^1.19.0",
     "@types/node": "^25.9.1",
     "commitizen": "^4.3.1",
     "drizzle-kit": "^0.31.10",
@@ -46,7 +48,10 @@
     "dotenv": "^17.4.2",
     "drizzle-orm": "^0.45.2",
     "express": "^5.2.1",
+    "express-session": "^1.19.0",
+    "jose": "^6.2.3",
     "mysql2": "^3.22.4",
-    "temporal-polyfill": "^0.3.2"
+    "temporal-polyfill": "^0.3.2",
+    "zod": "^4.4.3"
   }
 }
